@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f5f6fa">
+<title>英语期末刷题</title>
+  <style>
+:root {
+  font-family: "Microsoft YaHei UI", "PingFang SC", system-ui, sans-serif;
+  color: #19223c;
+  background: #f5f6fa;
+  font-synthesis: none;
+  --accent: #4949bf;
+  --accent-dark: #3b3aa5;
+  --accent-wash: #efefff;
+  --muted: #565e75;
+  --border: #e2e5ef;
+  --white: #fff;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+button:focus-visible { outline: 3px solid #7474da; outline-offset: 3px; }
+button { -webkit-tap-highlight-color: transparent; }
+p, h1, h2 { margin: 0; }
+
+.shell {
+  max-width: 1168px;
+  margin: 0 auto;
+  padding: 52px 32px 46px;
+}
+.page-heading { display: flex; align-items: center; gap: 16px; margin-bottom: 33px; }
+.brand {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  color: #fff;
+  background: var(--accent);
+  border-radius: 15px;
+  font: 600 31px/1 Georgia, serif;
+  box-shadow: 0 4px 10px #4949bf24;
+}
+.page-heading h1 { font-size: clamp(26px, 4vw, 34px); line-height: 1.2; font-weight: 750; letter-spacing: -.035em; }
+.page-heading p { margin-top: 8px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.page-heading p span { padding: 0 5px; color: #72798f; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(246px, 300px); align-items: start; gap: 24px; }
+
+.mode-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  background: #eaeaf3;
+  padding: 5px;
+  border-radius: 13px;
+}
+.mode {
+  min-height: 44px;
+  padding: 7px 4px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+.mode:hover { background: #ffffff80; color: var(--accent-dark); }
+.mode[aria-pressed="true"] { background: var(--white); color: var(--accent-dark); box-shadow: 0 1px 3px #20244715; }
+.tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  border-radius: 7px;
+  background: #dcdcf7;
+  font-size: 11px;
+  color: var(--accent-dark);
+  vertical-align: 1px;
+  font-variant-numeric: tabular-nums;
+}
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 15px 0; }
+.filter {
+  min-height: 38px;
+  padding: 5px 13px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+}
+.filter:hover { background: var(--white); color: var(--accent-dark); }
+.filter[aria-pressed="true"] { background: var(--accent-wash); color: var(--accent-dark); border-color: #ddddf6; }
+
+.card, .panel {
+  background: var(--white);
+  border: 1px solid var(--border);
+  box-shadow: 0 2px 6px #23284005;
+}
+.card { border-radius: 20px; padding: clamp(21px, 3.3vw, 36px); }
+#card-title { font-size: clamp(22px, 3vw, 30px); font-weight: 700; line-height: 1.3; letter-spacing: -.02em; overflow-wrap: anywhere; }
+#card-title[lang="en"] { font-family: "Segoe UI", system-ui, sans-serif; }
+#card-title:focus { outline: none; }
+.group-meta { margin-top: 6px; color: var(--muted); font-size: 13px; }
+.question { margin-top: 22px; padding-top: 20px; border-top: 1px solid var(--border); }
+.question h3 { margin: 0; color: var(--accent-dark); font-size: 13px; }
+.question-prompt { margin-top: 6px; font-size: clamp(17px, 2.35vw, 22px); font-weight: 650; line-height: 1.4; }
+.question-prompt[lang="en"] { font-family: "Segoe UI", system-ui, sans-serif; }
+.question-prompt[lang="zh-CN"] { color: var(--muted); font-size: 15px; font-weight: 550; }
+.options { display: grid; gap: 8px; margin-top: 14px; }
+.option, .option-static {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 11px 14px;
+  min-height: 56px;
+  text-align: left;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fff;
+  color: #252e47;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.42;
+}
+.option > span:last-child, .option-static > span:last-child { overflow-wrap: anywhere; }
+.option:hover:not(:disabled) { border-color: #9392df; background: #f9f9ff; }
+.option[aria-pressed="true"] { border-color: #8786dc; background: #f2f1ff; }
+.option-static { background: #fcfcfe; }
+.letter {
+  display: grid;
+  place-items: center;
+  flex: 0 0 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #f0f1f7;
+  color: #454f6a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.option[aria-pressed="true"] .letter { color: #fff; background: var(--accent); }
+.is-correct { border-color: #8bc7aa !important; background: #edf9f2 !important; }
+.is-correct .letter { color: #fff !important; background: #20724d !important; }
+.is-wrong { border-color: #e3a5a8 !important; background: #fff2f3 !important; }
+.is-wrong .letter { color: #fff !important; background: #a63743 !important; }
+.feedback:empty { display: none; }
+.feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 9px;
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.platform-answer, .reference-answer {
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.platform-answer { background: #f3f3fe; color: var(--accent-dark); }
+.platform-answer:only-child { grid-column: 1 / -1; }
+.platform-answer[data-tone="good"] { background: #edf9f2; color: #155e3d; }
+.platform-answer[data-tone="bad"] { background: #fff2f3; color: #8c2838; }
+.reference-answer {
+  background: #fff6e8;
+  color: #77420a;
+}
+.feedback strong, .feedback small { display: block; }
+.feedback strong { margin-bottom: 2px; font-size: 13px; }
+.feedback small { margin-top: 4px; font-size: 12px; }
+.feedback [lang="en"] {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-weight: 600;
+}
+.group-result:empty { display: none; }
+.group-result { margin-top: 22px; color: var(--accent-dark); font-size: 14px; font-weight: 650; line-height: 1.5; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; align-items: center; }
+.primary, .secondary {
+  min-height: 44px;
+  padding: 9px 20px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 650;
+}
+.primary { background: var(--accent); color: #fff; min-width: 116px; }
+.primary:not(:disabled):hover { background: var(--accent-dark); }
+.primary:disabled { background: #e8e8f6; color: #626a84; }
+.secondary { border-color: var(--border); background: #fff; color: var(--muted); }
+.secondary:hover { border-color: #bfbfe5; color: var(--accent-dark); }
+.empty p { margin: 12px 0 20px; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+.dashboard { display: grid; gap: 14px; }
+.panel { border-radius: 15px; padding: 22px; }
+.panel h2 { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.progress-summary { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 16px 0 8px; }
+.progress-summary strong { font-size: 34px; font-weight: 700; letter-spacing: -.045em; line-height: 1.1; }
+.progress-summary span { color: var(--muted); font-size: 12px; }
+.progress-summary #total { padding-left: 3px; font-variant-numeric: tabular-nums; }
+progress { display: block; appearance: none; width: 100%; height: 5px; border: 0; border-radius: 6px; overflow: hidden; background: #ecedf5; color: var(--accent); }
+progress::-webkit-progress-bar { background: #ecedf5; border-radius: 6px; }
+progress::-webkit-progress-value { background: var(--accent); border-radius: 6px; }
+progress::-moz-progress-bar { background: var(--accent); border-radius: 6px; }
+.overall { height: 8px; }
+.statistics { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.statistics div { display: grid; gap: 4px; }
+.statistics div + div { border-left: 1px solid var(--border); padding-left: 14px; }
+.statistics span, .category-progress { font-size: 12px; color: var(--muted); }
+.statistics strong { font-size: 20px; line-height: 1.2; }
+.category-progress { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 11px; }
+.category-progress li div { display: flex; justify-content: space-between; gap: 5px; margin-bottom: 6px; }
+.category-progress li span + span { font-variant-numeric: tabular-nums; }
+.review-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.due-count { color: var(--accent-dark); font-weight: 650; font-size: 12px; padding: 4px 8px; background: var(--accent-wash); border-radius: 7px; white-space: nowrap; }
+.review-panel p { margin-top: 10px; min-height: 1.5em; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.text-button { border: 0; padding: 5px 0; min-height: 34px; color: var(--accent-dark); background: transparent; font-size: 13px; font-weight: 700; text-align: left; }
+.text-button:hover { text-decoration: underline; }
+.storage-note { padding: 0 2px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+.storage-note[data-error] { color: #8c2838; }
+
+@media (max-width: 760px) {
+  .shell { padding: 28px 19px 32px; max-width: 620px; }
+  .page-heading { margin-bottom: 23px; }
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+@media (max-width: 520px) {
+  .feedback { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 380px) {
+  .shell { padding-inline: 12px; }
+  .filter { padding-inline: 7px; min-height: 35px; }
+  .filters { gap: 3px; margin: 11px 0; }
+  .mode { font-size: 13px; }
+  .card { padding: 18px; }
+  .option, .option-static { padding-inline: 10px; gap: 10px; }
+}
+  
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 80px; }
+.shell { padding-top: max(24px, env(safe-area-inset-top)); padding-bottom: max(32px, env(safe-area-inset-bottom)); }
+button { touch-action: manipulation; }
+@media(max-width:760px) {
+.shell { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+.page-heading { margin-bottom: 16px; }
+.mode-bar { position: sticky; top: env(safe-area-inset-top); z-index: 5; box-shadow: 0 3px 12px #19223c12; }
+.filter { min-height: 44px; }
+.card { padding: 16px; border-radius: 16px; }
+.option { min-height: 60px; }
+.actions { position: sticky; bottom: env(safe-area-inset-bottom); z-index: 3; background: #fff; padding: 10px 0; box-shadow: 0 -6px 12px #ffffff; }
+.actions button { flex: 1; min-height: 50px; }
+}
+</style>
+  <meta name="english-final-offline" content="1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'">
+</head>
+<body>
+  <main class="shell">
+    <header class="page-heading">
+      <div class="brand" aria-hidden="true">E</div>
+      <div>
+        <h1>英语期末刷题</h1>
+        <p>66 篇原题 <span aria-hidden="true">/</span> 204 道小题</p>
+      </div>
+    </header>
+
+    <div class="layout">
+      <section class="study" aria-label="刷题">
+        <nav class="mode-bar" aria-label="练习模式">
+          <button type="button" class="mode" data-mode="practice" aria-pressed="true">随机刷题</button>
+          <button type="button" class="mode" data-mode="memory" aria-pressed="false">速记卡</button>
+          <button type="button" class="mode" data-mode="review" aria-pressed="false">错题回顾<span id="tab-count" class="tab-count" hidden></span></button>
+        </nav>
+        <div id="filters" class="filters" role="group" aria-label="题型">
+          <button type="button" class="filter" data-category="all" aria-pressed="true">全部</button>
+          <button type="button" class="filter" data-category="News Report" aria-pressed="false">News Report</button>
+          <button type="button" class="filter" data-category="Recording" aria-pressed="false">Recording</button>
+          <button type="button" class="filter" data-category="Passage" aria-pressed="false">Passage</button>
+        </div>
+        <article class="card" aria-labelledby="card-title">
+          <div class="card-heading">
+            <h2 id="card-title" tabindex="-1"></h2>
+            <p id="group-meta" class="group-meta"></p>
+          </div>
+          <div id="question-body">
+            <div id="questions"></div>
+            <p id="result" class="group-result" aria-live="polite"></p>
+            <div class="actions" id="actions">
+              <button type="button" class="primary" id="primary"></button>
+              <button type="button" class="secondary" id="secondary"></button>
+            </div>
+          </div>
+          <div id="empty" class="empty" hidden>
+            <p id="empty-message"></p>
+            <button type="button" class="primary" id="empty-action">继续随机刷题</button>
+          </div>
+        </article>
+      </section>
+
+      <aside class="dashboard" aria-labelledby="progress-title">
+        <section class="panel">
+          <h2 id="progress-title">复习进度</h2>
+          <div class="progress-summary">
+            <p><strong id="answered">0</strong><span id="total"> / 66 篇</span></p>
+            <span class="progress-label">已练</span>
+          </div>
+          <progress class="overall" id="overall" value="0" max="66" aria-label="已练篇数"></progress>
+          <div class="statistics">
+            <div>
+              <span>小题正确率</span>
+              <strong id="accuracy">—</strong>
+            </div>
+            <div>
+              <span>待回顾</span>
+              <strong id="pending">0</strong>
+            </div>
+          </div>
+          <ul id="category-progress" class="category-progress" aria-label="各题型进度"></ul>
+        </section>
+
+        <section class="panel review-panel" aria-labelledby="review-title">
+          <div class="review-header">
+            <h2 id="review-title">错题回顾</h2>
+            <span id="due-count" class="due-count">0 篇到期</span>
+          </div>
+          <p id="review-summary"></p>
+          <button id="open-review" class="text-button" type="button" hidden>开始回顾 <span aria-hidden="true">→</span></button>
+        </section>
+        <p id="storage-note" class="storage-note" role="status">进度保存在当前浏览器中，清除网站数据会丢失。</p>
+      </aside>
+    </div>
+  </main>
+<script>
+'use strict';
+(function(){
+ const cache = Object.create(null);
+ function warn(){const n=document.getElementById('storage-note'); n.dataset.error=''; n.textContent='当前浏览器不允许持久保存，请勿关闭页面；建议使用 Safari 网页版。';}
+ window.studyStorage={getItem(key){try{return localStorage.getItem(key) ?? cache[key] ?? null;}catch(e){warn();return cache[key] ?? null;}},setItem(key,value){cache[key]=String(value);try{localStorage.setItem(key,value);}catch(e){warn();}}};
+ try{localStorage.setItem('english-final-test','1');localStorage.removeItem('english-final-test');}catch(e){warn();}
+})();
+</script>
+  <script id="question-data" type="application/json">[{"id":"news-report-001-1","category":"News Report","title":"News Report 001","number":1,"prompt":"What do we learn from the report about the 55 year-old woman?","options":["She was involved in a conflict with bird lovers","She was charged with mistreating animals","She was on bad terms with her neighbors","She was accused of violating a city law"],"answer":3},{"id":"news-report-001-2","category":"News Report","title":"News Report 001","number":2,"prompt":"What did the director of the city administration say at the end of the news report?","options":["It will take time to solve the rat problem","All wild animals should be well protected","The woman was not to blame for the situation","No one should go unpunished for violating the law"],"answer":0},{"id":"news-report-002-3","category":"News Report","title":"News Report 002","number":3,"prompt":"What does NASA require the paid volunteers to do?","options":["Communicate with astronauts in Mars Dune Alpha","Work in an environment resembling Mars","Build a Martian habitat in Houston","Send in applications before Friday"],"answer":1},{"id":"news-report-002-4","category":"News Report","title":"News Report 002","number":4,"prompt":"What will the participants in the project eat?","options":["Ready-made food","Food that is organic","Food they grow","Potatoes mostly"],"answer":0},{"id":"news-report-003-5","category":"News Report","title":"News Report 003","number":5,"prompt":"What does the news report say about the Japanese Mayor Takashi Kawamura?","options":["He apologized for scratching an athlete’s gold medal","He was asked to present a gold medal to Miu Goto","He bit a softball player’s Olympic gold medal","He attracted public attention at a media event"],"answer":2},{"id":"news-report-003-6","category":"News Report","title":"News Report 003","number":6,"prompt":"What did Mayor Takashi Kawamura offer to do?","options":["Have another picture taken with the Olympic medalist","Apologize to the International Olympic Committee","Get the damaged medal repaired","Pay for the cost of a new medal"],"answer":3},{"id":"news-report-003-7","category":"News Report","title":"News Report 003","number":7,"prompt":"What did some Olympians say they would do with their medals?","options":["Allow no one to touch them","See them as symbols of honor","Treat them as treasures","Keep them in a safe place"],"answer":2},{"id":"news-report-004-1","category":"News Report","title":"News Report 004","number":1,"prompt":"What do we learn from the police report？","options":["A man was taken to a hospital","A man was bitten by a snake","A man fell off his toilet seat","A man kept a 4-foot snake as a pet"],"answer":1},{"id":"news-report-004-2","category":"News Report","title":"News Report 004","number":2,"prompt":"What does the report say was still unclear?","options":["Who owned the snake","How the snake was captured","Whether the snake was infected","Where the snake had been taken"],"answer":0},{"id":"news-report-005-3","category":"News Report","title":"News Report 005","number":3,"prompt":"What has Andrea Belcher been doing since last April？","options":["Posting her daughter’s photos on social media","Sharing her photos with famous movie stars","Amusing herself by going to ball parties","Taking her trash out in fancy dresses"],"answer":3},{"id":"news-report-005-4","category":"News Report","title":"News Report 005","number":4,"prompt":"Why has Andrea Belcher kept up her videos？","options":["To record her achievements","To please her daughter","To amuse people","To make herself popular"],"answer":2},{"id":"news-report-006-5","category":"News Report","title":"News Report 006","number":5,"prompt":"What can people do at Frank's restaurant？","options":["Get a free meal after answering some questions","Have a meal even if they have no money","Have a chance of winning a $100 prize","Eat as much as they want for $"],"answer":1},{"id":"news-report-006-6","category":"News Report","title":"News Report 006","number":6,"prompt":"What does the owner of the restaurant say about the idea for the board of free meals？","options":["It was brought up by two staffers","It was suggested by some of her customers","It originated from a donation to her staff","It helped to popularize her restaurant"],"answer":2},{"id":"news-report-006-7","category":"News Report","title":"News Report 006","number":7,"prompt":"What has happened at Frank's restaurant since the board of free meals was created?","options":["Fifty customers have offered donations","Most staffers have received messages of kindness","Many people have come to eat at the restaurant","More people have been giving than taking"],"answer":3},{"id":"news-report-007-1","category":"News Report","title":"News Report 007","number":1,"prompt":"What event will take place in Glasgow?","options":["A free car show","A yearly concert","A sports competition","A pipe band contest"],"answer":3},{"id":"news-report-007-2","category":"News Report","title":"News Report 007","number":2,"prompt":"What does Glasgow City Council say the event will do?","options":["Improve the image of Glasgow city","Enrich the local culture of Glasgow","Contribute a lot to the local economy","Entertain people in local communities"],"answer":2},{"id":"news-report-008-3","category":"News Report","title":"News Report 008","number":3,"prompt":"What is scientists' warning in the news report?","options":["Surprising rise in global sea levels","Dangerous ice melts in Greenland","Changing weather patterns in summer","Record growth of Greenland’s ice sheets"],"answer":1},{"id":"news-report-008-4","category":"News Report","title":"News Report 008","number":4,"prompt":"What do we learn about this year's ice melting season in Greenland?","options":["It began in late May","It lasted three months","It started a month earlier than usual","It ended a month earlier than before"],"answer":2},{"id":"news-report-009-5","category":"News Report","title":"News Report 009","number":5,"prompt":"What happened on the streets of Blackhall Colliery?","options":["Bundles of ￡20 notes kept turning up","A villager was searching for his lost cash","Local policemen came across bundles of ￡20 notes","A bundle containing thousands of pounds got stolen"],"answer":0},{"id":"news-report-009-6","category":"News Report","title":"News Report 009","number":6,"prompt":"What did the local police do with the money if not claimed in two weeks?","options":["They give it to charity","They return it to the finder","They hand it over to the local government","They place a notice in The Northern Echo"],"answer":1},{"id":"news-report-009-7","category":"News Report","title":"News Report 009","number":7,"prompt":"What did the policeman John Forster say about the villagers?","options":["They cooperated well with the police","They enjoyed a fairly affluent life","They were puzzled by the mystery","They had a strong community spirit"],"answer":3},{"id":"news-report-010-1","category":"News Report","title":"News Report 010","number":1,"prompt":"What happened at one of Australia's largest gold mines?","options":["It released a lot of harmful gases","Part of its dam wall collapsed","It was destroyed by an earthquake","Some miners were trapped underground"],"answer":1},{"id":"news-report-010-2","category":"News Report","title":"News Report 010","number":2,"prompt":"What did the spokesperson say about the incident?","options":["It posed a safety threat to the miners","It caused damage too heavy to assess","It was followed by two more earthquakes","It brought the mine’s operations to a halt"],"answer":3},{"id":"news-report-011-3","category":"News Report","title":"News Report 011","number":3,"prompt":"What did the hospital do for the delivery of the babies?","options":["It prepared beds for all the six new citizens","It brought in the most advanced instruments","It made ample preparations for various possibilities","It assigned a team of doctors for each expected baby"],"answer":3},{"id":"news-report-011-4","category":"News Report","title":"News Report 011","number":4,"prompt":"What did the doctor say about the newborns?","options":["They had to undergo 2-3 physical checkups","They were all of normal size except the sixth","They needed to stay in the hospital for a couple of months","They could go home together with their mother a day later"],"answer":2},{"id":"news-report-012-5","category":"News Report","title":"News Report 012","number":5,"prompt":"What do we learn from the news report about the Spanish island Palmador?","options":["It is a perfect tourist destination","It is owned by the local government","It has been bought by an American","It has been turned into a public park"],"answer":0},{"id":"news-report-012-6","category":"News Report","title":"News Report 012","number":6,"prompt":"What do holidaymakers come to Palmador to enjoy?","options":["Its architecture","Its unusual coastline","Its unspoiled beaches","Its seafood"],"answer":2},{"id":"news-report-012-7","category":"News Report","title":"News Report 012","number":7,"prompt":"What do estate agents say about Palmador?","options":["It is worth over 18 million euros","It has an unmatched location","It is an ideal place to meet famous stars","It has beautiful weather all year round"],"answer":1},{"id":"news-report-013-1","category":"News Report","title":"News Report 013","number":1,"prompt":"（题干在录音中）","options":["Their brains work in harmony","They are generally the same age","Their interests are quite similar","They have the same ethnic background"],"answer":0},{"id":"news-report-013-2","category":"News Report","title":"News Report 013","number":2,"prompt":"（题干在录音中）","options":["It can be touching","It is hard to predict","It can work both ways","It resembles family ties"],"answer":2},{"id":"news-report-014-3","category":"News Report","title":"News Report 014","number":3,"prompt":"（题干在录音中）","options":["Search for their half-brothers","Identify their biological fathers","Find out more about their ancestry","See whether they are actually related"],"answer":2},{"id":"news-report-014-4","category":"News Report","title":"News Report 014","number":4,"prompt":"（题干在录音中）","options":["They were both given up for adoption","They were born to the same mother","They flew 737 airplanes as pilots","They were both 60 years of age"],"answer":1},{"id":"news-report-015-5","category":"News Report","title":"News Report 015","number":5,"prompt":"（题干在录音中）","options":["One of his friends was caught littering","Other tourists refused to join in the cleanup","The beautiful beach was spoiled with lots of trash","The kilometer-long beach was practically deserted"],"answer":2},{"id":"news-report-015-6","category":"News Report","title":"News Report 015","number":6,"prompt":"（题干在录音中）","options":["A passerby","A local woman","The beach authorities","One of the five tourists"],"answer":0},{"id":"news-report-015-7","category":"News Report","title":"News Report 015","number":7,"prompt":"（题干在录音中）","options":["The tourists' good deed was not noticed by the locals","Some natives were selling poor-quality food to tourists","The number of tourists to the beach is on a steady decline","It was tourists not natives who were cleaning up the beach"],"answer":3},{"id":"news-report-016-1","category":"News Report","title":"News Report 016","number":1,"prompt":"Why did the police officer stop the SUV car?","options":["He noticed the driver was too young to drive","He found there was no one sitting at the wheel","He thought something must be wrong with the driver","He saw the driver changing lanes much too frequently"],"answer":2},{"id":"news-report-016-2","category":"News Report","title":"News Report 016","number":2,"prompt":"What did the boy tell the police oficers he was planning to do?","options":["Buy a sports car","Drive across town","Leave California","Visit his sister"],"answer":0},{"id":"news-report-017-3","category":"News Report","title":"News Report 017","number":3,"prompt":"What does the report say we have not yet understood about mobile phones?","options":["How they change the way we shop","How they alter human skeletons","How they cause increased headaches","How they affect our communication"],"answer":1},{"id":"news-report-017-4","category":"News Report","title":"News Report 017","number":4,"prompt":"What happens to the skin when rubbed or pressed constantly?","options":["It loosens","It brightens","It hardens","It softens"],"answer":2},{"id":"news-report-018-5","category":"News Report","title":"News Report 018","number":5,"prompt":"What does the report say the village is going to do for the cat Wilbur?","options":["Create Internet pages for him","Ask a local pet shop to adopt him","Name an orange tree after him","Hold a birthday party for him"],"answer":3},{"id":"news-report-018-6","category":"News Report","title":"News Report 018","number":6,"prompt":"What do we learn from the report about the cat?","options":["He is a bold and aggressive pet","He pays regular visits to village shops","He once bit a doctor's receptionist","He likes to sit on the hairdresser's chair"],"answer":1},{"id":"news-report-018-7","category":"News Report","title":"News Report 018","number":7,"prompt":"What does the pub owner, Lesley Harper, say about the cat?","options":["He is fond ofluxury cat food","He likes to stay in villagers' houses","He knows everybody in the village","He often seeks food around her pub"],"answer":0},{"id":"recording-001-16","category":"Recording","title":"Recording 001","number":16,"prompt":"（题干在录音中）","options":["How internet monitoring can be implemented","How to encourage productive internet surfing","How cyberloafing affects overall productivity","How to prevent employees from cyberloafing"],"answer":3},{"id":"recording-001-17","category":"Recording","title":"Recording 001","number":17,"prompt":"（题干在录音中）","options":["Cyberloafing is a sign of workers'laziness","Cyberloafing may relieve employees of stress","Employee engagement is closely related to job satisfaction","Overuse of social media may lead to decline in productivity"],"answer":1},{"id":"recording-001-18","category":"Recording","title":"Recording 001","number":18,"prompt":"（题干在录音中）","options":["Taking mini-breaks means better job performance","Cyberloafing generally does more harm than good","Worker turnover is linked to the time allowed for cyberloafing","Employees who indulge in internet surfing are most likely to quit"],"answer":0},{"id":"recording-002-19","category":"Recording","title":"Recording 002","number":19,"prompt":"（题干在录音中）","options":["There were no wooden buildings","There were environmental problems","There were no trees","There were few settlers"],"answer":3,"reference":2,"otherPlatform":2},{"id":"recording-002-20","category":"Recording","title":"Recording 002","number":20,"prompt":"（题干在录音中）","options":["He served as chairman of the Nebraska State Board of Agriculture","He urged the state to start the Nebraska State Gardening Society","He engaged himself in a large number of aesthetic projects","He founded a newspaper and used it to promote his ideas"],"answer":1,"reference":3,"otherPlatform":3},{"id":"recording-002-21","category":"Recording","title":"Recording 002","number":21,"prompt":"（题干在录音中）","options":["A special prize was awarded to Julius Morton","One million trees were planted throughout Nebraska","The state government declared it the official Arbor Day","Nebraska earned the nickname \"the Tree Planters State\""],"answer":2,"reference":1,"otherPlatform":1},{"id":"recording-003-22","category":"Recording","title":"Recording 003","number":22,"prompt":"（题干在录音中）","options":["They spread across Europe and Asia in a few decades","They lived mostly in Africa for about 200,000 years","They preferred to live in Europe rather than in Asia","They moved out of Africa about 60,000 years ago"],"answer":3},{"id":"recording-003-23","category":"Recording","title":"Recording 003","number":23,"prompt":"（题干在录音中）","options":["The discovery of two modern human teeth in China","The traces of human migration out of Africa to Asia","The human fossils discovered most recently in Africa","The Luna cave in Guangxi Zhuang Autonomous Region"],"answer":3,"reference":0},{"id":"recording-003-24","category":"Recording","title":"Recording 003","number":24,"prompt":"（题干在录音中）","options":["There must have been some reason for human migration","There have been changes in animals'living conditions","Humans adapted themselves to the environment there","Humans had access to abundant food sources there"],"answer":2,"reference":0},{"id":"recording-003-25","category":"Recording","title":"Recording 003","number":25,"prompt":"（题干在录音中）","options":["How humans settled down on the Arabian Peninsula","When modern humans started to disperse out of Africa","What path modern humans took to migrate out of Africa","Why fresh water is so important for human survival"],"answer":2},{"id":"recording-004-16","category":"Recording","title":"Recording 004","number":16,"prompt":"（题干在录音中）","options":["Higher levels of anxiety may improve people’s memory","Some experiences are easier to remember than others","Most people tend to remember things selectively","Simple things may leave a deep impression on one’s memory"],"answer":0},{"id":"recording-004-17","category":"Recording","title":"Recording 004","number":17,"prompt":"（题干在录音中）","options":["They classified the participants’ mindset","They showed some photos to the participants","They measured the participants’ anxiety levels","They tested the size of the participants’ vocabulary"],"answer":2},{"id":"recording-004-18","category":"Recording","title":"Recording 004","number":18,"prompt":"（题干在录音中）","options":["Anxiety has become a serious problem for an increasing number of people","Extreme levels of anxiety can adversely affect cognitive performance","People diagnosed with anxiety disorder may forget things selectively","There is no direct correlation between memory and levels of anxiety"],"answer":1},{"id":"recording-005-19","category":"Recording","title":"Recording 005","number":19,"prompt":"（题干在录音中）","options":["They compare products from different companies before making a choice","They get information from other consumers’ postings and comments","They lose patience when their phone call is not promptly answered","They expect to get instantaneous responses to their inquiry"],"answer":3},{"id":"recording-005-20","category":"Recording","title":"Recording 005","number":20,"prompt":"（题干在录音中）","options":["Giving them rewards on the spot","Broadening their scope of interest","Speaking directly to their emotions","Focusing onthe details of the product"],"answer":2},{"id":"recording-005-21","category":"Recording","title":"Recording 005","number":21,"prompt":"（题干在录音中）","options":["Change the rules of the game in the market every year","Keep up with the latest technological developments","Learn from technological innovators to do business","Make greater efforts to build up consumers’ confidence"],"answer":1},{"id":"recording-006-22","category":"Recording","title":"Recording 006","number":22,"prompt":"（题干在录音中）","options":["People have only one social engagement per week","Working together enhances friend ship","Few people have devoted friends","Friendships benefit work"],"answer":3},{"id":"recording-006-23","category":"Recording","title":"Recording 006","number":23,"prompt":"（题干在录音中）","options":["The impact of friends on people’s self-esteem","How supportive friends can be in the workplace","How to boost one’s sense of value and worthiness","The role of family ties in people’s mental well-being"],"answer":0},{"id":"recording-006-24","category":"Recording","title":"Recording 006","number":24,"prompt":"（题干在录音中）","options":["They show little interest in their friends’ work","They tend to be much more difficult to make","They aremore trustworthy and reliable","They increase people’s job satisfaction"],"answer":3},{"id":"recording-006-25","category":"Recording","title":"Recording 006","number":25,"prompt":"（题干在录音中）","options":["Allow employees to have a flexible work scheduie","Encourage employees tobe friends with colleagues","Help employees balance work and family responsibilities","Organize activities to nourish friendships outside of work"],"answer":0},{"id":"recording-007-16","category":"Recording","title":"Recording 007","number":16,"prompt":"What does the speaker say has become something of a ritual?","options":["To argue about the value of a college degree","To debate the validity of current survey data","To account for the drastic decline in employment among men","To compare men without college degrees with those who have"],"answer":0},{"id":"recording-007-17","category":"Recording","title":"Recording 007","number":17,"prompt":"What did the researchers of a recent working paper consider first","options":["The increase in women taking up jobs","The issue of changing job requirements","The factor of wages","The impact of inflation"],"answer":2},{"id":"recording-007-18","category":"Recording","title":"Recording 007","number":18,"prompt":"What did the recent paper identify as a new potential explanation of the problem concerning men's employment?","options":["Men's unwillingness to accept low wages in times of growing inflation","The wage gap between those with college degrees and those without","More jobs requiring their holders to have a college degree nowadays","The sharp decline in marriage among men with no college degrees"],"answer":3},{"id":"recording-008-19","category":"Recording","title":"Recording 008","number":19,"prompt":"What has a market research team found in its latest fashion and sustainability report?","options":["More and more people attach importance to protecting endangered animals","More and more people prioritize animal welfare when buying things to wear","An increasing number of people demand to free animals being kept in cages","An increasing number of people follow the latest trend of becoming vegetarians"],"answer":1},{"id":"recording-008-20","category":"Recording","title":"Recording 008","number":20,"prompt":"What have some world-renowned fashion designers done for some time?","options":["Avoided the use of leather and fur","Labelled all their products as vegan","Refrained from using chemicals in their products","Utilized a silk substitute made from mushrooms"],"answer":0},{"id":"recording-008-21","category":"Recording","title":"Recording 008","number":21,"prompt":"What does the speaker say is unclear concerning vegan products?","options":["Whether they actually signify a substantial change","Whether they effectively protect animals at large","Whether they can be considered sustainable","Whether they can be regarded as ethical"],"answer":3},{"id":"recording-009-22","category":"Recording","title":"Recording 009","number":22,"prompt":"What is one of the facts stated by the speaker?","options":["The era we live in is the most peaceful in history","The world has seen more violence in recent years","The environmental welfare has worsened in the world","The belief is less prevalent that the world is going to hell"],"answer":0},{"id":"recording-009-23","category":"Recording","title":"Recording 009","number":23,"prompt":"What do we learn about most British and French people in a 2015 survey for YouGov?","options":["They were actually not in their right mind","They believed the world was deteriorating","They did not wish to live in the previous century","They were convinced by the statistics presented to them"],"answer":1},{"id":"recording-009-24","category":"Recording","title":"Recording 009","number":24,"prompt":"What does our prevailing mood of despair indicate?","options":["The subjectivity of mass media","The current state of affairs","Our psychological biases","Our ancestors' influence"],"answer":2},{"id":"recording-009-25","category":"Recording","title":"Recording 009","number":25,"prompt":"What was a very good thing in our evolutionary past?","options":["Spreading exciting news around us far and wide","Vacuuming up depressing or enraging stories","Calculating dangerous risks to our survival","Paying attention to negative information"],"answer":3},{"id":"recording-010-16","category":"Recording","title":"Recording 010","number":16,"prompt":"（题干在录音中）","options":["What differentiates people from animals","Why philosophers disagree with scientists","Where humans great cognitive capacity originates","When being creative becomes a biological mandate"],"answer":0},{"id":"recording-010-17","category":"Recording","title":"Recording 010","number":17,"prompt":"（题干在录音中）","options":["It is what tells apart two adjacent generations","It is what sharpens our appetite for novelty","It is something only geniuses can achieve","It is something every human being can do"],"answer":3},{"id":"recording-010-18","category":"Recording","title":"Recording 010","number":18,"prompt":"（题干在录音中）","options":["It seeks inspiration for novel inventions","It constantly absorbs new information","It uses existing ideas to create new ones","It repeats precedent on a regular basis"],"answer":2},{"id":"recording-011-19","category":"Recording","title":"Recording 011","number":19,"prompt":"（题干在录音中）","options":["Dogs know when their owners are not feeling well","Dogs have the cognition for telling right from wrong","Dogs have an aptitude for developing skills to interact with humans","Dogs know when their human companions can no longer stand them"],"answer":0},{"id":"recording-011-20","category":"Recording","title":"Recording 011","number":20,"prompt":"（题干在录音中）","options":["They can readily detect different ill smells of viruses","They can easily tell what bacteria cause odor change","They are particularly sensitive to strange smells","They have an extremely powerful sense of smell"],"answer":3},{"id":"recording-011-21","category":"Recording","title":"Recording 011","number":21,"prompt":"（题干在录音中）","options":["It can ensure owners suffer fewer chronic diseases","It can benefit owners both physically and mentally","It can reduce owners risk of getting cancer or diabetes","It can alert owners to the seriousness of their conditions"],"answer":1},{"id":"recording-012-22","category":"Recording","title":"Recording 012","number":22,"prompt":"（题干在录音中）","options":["Crack down on courses like science, technology, engineering and math","Restrict the ability of creative arts courses to recruit new students","Look at how to reform technical and vocational education","Ensure creative arts students get better value for money"],"answer":1},{"id":"recording-012-23","category":"Recording","title":"Recording 012","number":23,"prompt":"（题干在录音中）","options":["Seemingly reasonable","Clearly well-grounded","Extremely irrational","Apparently simplistic"],"answer":0},{"id":"recording-012-24","category":"Recording","title":"Recording 012","number":24,"prompt":"（题干在录音中）","options":["A high proportion of them haven't tried to save money","Most of them never hope to buy a house or to retire","Forty percent of them earn less than€25,000 a year","The majority of them have fairly well-paying jobs"],"answer":2},{"id":"recording-012-25","category":"Recording","title":"Recording 012","number":25,"prompt":"（题干在录音中）","options":["The context of a bank balance","Britain's economy as a whole","The specific degree a student earns","Britain's defective educational system"],"answer":3,"reference":1},{"id":"recording-013-16","category":"Recording","title":"Recording 013","number":16,"prompt":"（题干在录音中）","options":["They are quite friendly to humans","They are shrinking in numbers","They are unafraid of humans","They are shrinking in numbers"],"answer":2},{"id":"recording-013-17","category":"Recording","title":"Recording 013","number":17,"prompt":"（题干在录音中）","options":["It is strictly forbidden","It is an uncommon sight","It is a gesture of human generosity","It is allowed only in certain areas"],"answer":0},{"id":"recording-013-18","category":"Recording","title":"Recording 013","number":18,"prompt":"（题干在录音中）","options":["Share their food with the bear they see","Be prepared to run into a hungry bear","Try to be friendly with the bear they meet","Refrain from teasing bears with cubs"],"answer":1},{"id":"recording-014-19","category":"Recording","title":"Recording 014","number":19,"prompt":"（题干在录音中）","options":["It refers to opinions that are radical and widespread","It means making judgments without adequate knowledge","It refers to deep-rooted beliefs about someone or something","It means sticking to one's judgments even when proved wrong"],"answer":1},{"id":"recording-014-20","category":"Recording","title":"Recording 014","number":20,"prompt":"（题干在录音中）","options":["They often lead to war between religious groups","They keep certain occupations from thriving","They allow myths and half-truths to persist","They prevent us from getting to the truth"],"answer":3},{"id":"recording-014-21","category":"Recording","title":"Recording 014","number":21,"prompt":"（题干在录音中）","options":["When we start to feel superior","When we mix with prejudiced people","When we live in an isolated neighborhood","When we try to keep up with those around us"],"answer":0},{"id":"recording-015-22","category":"Recording","title":"Recording 015","number":22,"prompt":"（题干在录音中）","options":["Motivated","Disappointed","Perplexed","Shocked"],"answer":3},{"id":"recording-015-23","category":"Recording","title":"Recording 015","number":23,"prompt":"（题干在录音中）","options":["They would change with the passage of time","They would benefit young people's adult life","They would help kids grow","They would last a lifetime"],"answer":3},{"id":"recording-015-24","category":"Recording","title":"Recording 015","number":24,"prompt":"（题干在录音中）","options":["He had become mature","He suffered poor health","He had lots of stories to tell","He regretted leaving Vietnam"],"answer":0},{"id":"recording-015-25","category":"Recording","title":"Recording 015","number":25,"prompt":"（题干在录音中）","options":["Make friends with his students","Show his students how to do their best","Help his students get through the growing pains","Share his personal experience with his students"],"answer":2},{"id":"recording-016-16","category":"Recording","title":"Recording 016","number":16,"prompt":"（题干在录音中）","options":["The key to increasing healthy food supply","The best way to improve marketing research","The impact of advertisements on consumption","The importance of the appearance of food"],"answer":3},{"id":"recording-016-17","category":"Recording","title":"Recording 016","number":17,"prompt":"（题干在录音中）","options":["By focusing on the nutrients in different foods","By emphasizing the diversity of food","By stressing pleasing aesthetics of food","By winning the support of marketing professors"],"answer":0},{"id":"recording-016-18","category":"Recording","title":"Recording 016","number":18,"prompt":"（题干在录音中）","options":["They can attract customers with the healthy qualities of their products","They can boost sales of healthy foods by making them visually appealing","They can turn to marketing professors for advice","They can rely on advertising for sales promotion"],"answer":1},{"id":"recording-017-19","category":"Recording","title":"Recording 017","number":19,"prompt":"（题干在录音中）","options":["It has witnessed a spectacular surge in demand","It has met much criticism from environmentalists","It has seen more small businesses offering environment-friendly products","It has experienced increasingly fierce competition among global companies"],"answer":2},{"id":"recording-017-20","category":"Recording","title":"Recording 017","number":20,"prompt":"（题干在录音中）","options":["Consumers now know much more about technology","Their mass production has sharply reduced the price","Consumers tend to favor all that is novel","Their quality has been greatly improved"],"answer":0},{"id":"recording-017-21","category":"Recording","title":"Recording 017","number":21,"prompt":"（题干在录音中）","options":["Purchasing only this kind of products for home cleaning","Writing positive comments about them on social media","Demonstrating on TV how effective these products are","Telling one another about their incomparable virtues"],"answer":1},{"id":"recording-018-22","category":"Recording","title":"Recording 018","number":22,"prompt":"（题干在录音中）","options":["Increasing cleaners' workload","Blocking the fountains works","Breaking a time-honored ritual","Polluting the fountains' water"],"answer":1},{"id":"recording-018-23","category":"Recording","title":"Recording 018","number":23,"prompt":"（题干在录音中）","options":["They are occasionally retrieved by curious tourists","They are regularly donated to charity organizations","They are mostly used for the fountains' maintenance","They are usually used as wages for fountain cleaners"],"answer":2},{"id":"recording-018-24","category":"Recording","title":"Recording 018","number":24,"prompt":"（题干在录音中）","options":["It is invested in a series of businesses","It is used exclusively for its maintenance","It is used to run a supermarket for the needy","It is estimated to be about $40,000 a month"],"answer":2},{"id":"recording-018-25","category":"Recording","title":"Recording 018","number":25,"prompt":"（题干在录音中）","options":["He was arrested for stealing money from four fountain cleaners","He was sentenced to 34 years' imprisonment","He collected rare coins from around the world","He stole a lot of money from a fountain with a magnetic stick"],"answer":3},{"id":"passage-001-16","category":"Passage","title":"Passage 001","number":16,"prompt":"What are a number of phone companies trying to do in Africa?","options":["Set up company branches","Improve its infrastructure","Introduce iPhones into its markets","Promote Internet-ready phones"],"answer":3},{"id":"passage-001-17","category":"Passage","title":"Passage 001","number":17,"prompt":"How do KaiOS smartphones differ from smartphones of most other companies?","options":["They cater to Africans’ needs","They are more expensive models","They are more powerful and capable","They boast the longest battery life"],"answer":0},{"id":"passage-001-18","category":"Passage","title":"Passage 001","number":18,"prompt":"What are KaiOS smartphones equipped with?","options":["A large touchscreen","An old-school keypad","A voice-response device","A digitally-designed system"],"answer":1},{"id":"passage-002-19","category":"Passage","title":"Passage 002","number":19,"prompt":"What is said about using recycled plastic to make plastic products in the past?","options":["It ensured sustainable economic growth","It was strongly opposed by manufacturers","It was cheaper than using fossil fuel plastic","It satisfied consumer demands on the whole"],"answer":2},{"id":"passage-002-20","category":"Passage","title":"Passage 002","number":20,"prompt":"What has led to more competitive price for new plastic?","options":["The capacity to mass produce it","The U.S. federal government’s regulations","A boom in market demand for clear plastic bottles","A rapid increase in U.S. petroleum chemical production"],"answer":3},{"id":"passage-002-21","category":"Passage","title":"Passage 002","number":21,"prompt":"What does the UK government plan to do about plastic?","options":["Require companies to use 30% of new plastic","Increase the supply of new plastic in the market","Reduce the amount of plastic pollution in local areas","Take measures to promote the use of recycled plastic"],"answer":3},{"id":"passage-003-22","category":"Passage","title":"Passage 003","number":22,"prompt":"What do we learn about the Dreamery, a business in Manhattan?","options":["It studies dreams","It rents a place for nap-takers","It is a hotel for business people","It is a nap research institute"],"answer":1},{"id":"passage-003-23","category":"Passage","title":"Passage 003","number":23,"prompt":"Why does the speaker ask us to look at the world around us at 2:30 in the afternoon?","options":["To find out creative people’s work performance","To see how many people can go without napping","To understand the obvious importance of napping","To feel how difficult it is to get his idea across"],"answer":2},{"id":"passage-003-24","category":"Passage","title":"Passage 003","number":24,"prompt":"What do we learn about the quantity and quality of the speaker's work?","options":["They decline due to pointless meetings","They depend on his ability to concentrate","They enable him to enjoy a creative career","They are affected by the overuse of social media"],"answer":1},{"id":"passage-003-25","category":"Passage","title":"Passage 003","number":25,"prompt":"What does the speaker say he finds odd?","options":["Some bosses associate napping with laziness","Many office workers nap during work hours","Some bosses can concentrate without napping","Many of his friends daydream in the office"],"answer":0},{"id":"passage-004-16","category":"Passage","title":"Passage 004","number":16,"prompt":"How does the speaker feel every time he walks out of a superhero movie?","options":["He wants to see it again","He desires more in life","He longs to become a superstar himself","He feels as inspired as other audience members"],"answer":1},{"id":"passage-004-17","category":"Passage","title":"Passage 004","number":17,"prompt":"What does the passage say about the plot of all superhero movies?","options":["It is extremely artistic","It is rather unrealistic","It is somewhat complicated","It is relatively predictable"],"answer":3},{"id":"passage-004-18","category":"Passage","title":"Passage 004","number":18,"prompt":"What do the elites of American society think of superhero movies?","options":["They are too simple","They are full of shootings","They are basically misleading","They are biased against women"],"answer":0},{"id":"passage-005-19","category":"Passage","title":"Passage 005","number":19,"prompt":"What does the passage say about storytelling?","options":["It is an intuitive way to solidify friendship","It is a means to inspire creative thinking","It can help connect people","It can highlight leadership"],"answer":2},{"id":"passage-005-20","category":"Passage","title":"Passage 005","number":20,"prompt":"What can good stories do to listeners according to the passage?","options":["Make them more open to learning","Allow them to recite data points","Enable them to remember the main idea","Stimulate them to engage in discussions"],"answer":0},{"id":"passage-005-21","category":"Passage","title":"Passage 005","number":21,"prompt":"What can leaders do with a simple personal story?","options":["Enrich their own experience","Inspire listeners’ imagination","Explain insightful ideas","Convey fundamental values"],"answer":3},{"id":"passage-006-22","category":"Passage","title":"Passage 006","number":22,"prompt":"What does the passage say statistics prove?","options":["The number of immigrants to the U.S. is declining","Another wave of immigrants is hitting the U.S","Immigrants have been contributing to the U.S","Immigrants outnumber U.S.-born Americans"],"answer":2},{"id":"passage-006-23","category":"Passage","title":"Passage 006","number":23,"prompt":"What do we learn about immigrants in the U.S. compared with native-born Americans?","options":["They have founded most Fortune 500 companies","They have fewer chances to be hired by U.S. companies","More of them expect their children to succeed in business","More of them are successful business people"],"answer":3},{"id":"passage-006-24","category":"Passage","title":"Passage 006","number":24,"prompt":"What does the passage say about immigrants in the U.S. in terms of financial strength?","options":["Thirty-four percent of them use credit for their daily purchases","Their level of debt is lower than that of native-born Americans","Nineteen percent of them borrow money from friends and family","They have higher installment loan debt than native-born Americans"],"answer":1},{"id":"passage-006-25","category":"Passage","title":"Passage 006","number":25,"prompt":"What do immigrants do to achieve their goals in the U.S.?","options":["Collaborate with native-born Americans","Borrow money from financial institutions","Keep their traditional values and old habits","Find employment in competitive businesses"],"answer":2},{"id":"passage-007-16","category":"Passage","title":"Passage 007","number":16,"prompt":"What do we learn about Steve Miller?","options":["He is a sign language interpreter","He is a deaf person working in IT","He doesn’t like speaking at meetings","He doesn’t use email or text messages"],"answer":1},{"id":"passage-007-17","category":"Passage","title":"Passage 007","number":17,"prompt":"What does Miller say is making things better for people like him?","options":["Improved communication skills","Speech recognition technology","Big advances in sign language","Transformation in the IT industry"],"answer":1},{"id":"passage-007-18","category":"Passage","title":"Passage 007","number":18,"prompt":"In what way can Miller benefit from attending meetings via video?","options":["He can avoid being mistaken","He can take notes on the spot","He can understand with ease","He can see the speakers’ images"],"answer":2,"reference":3},{"id":"passage-008-19","category":"Passage","title":"Passage 008","number":19,"prompt":"What do people want upon returning home according to the passage?","options":["To find pure white walls shining","To enter a house well looked after","To get a hug from family members","To see cheerful colours all around"],"answer":3},{"id":"passage-008-20","category":"Passage","title":"Passage 008","number":20,"prompt":"What does the passage say people should avoid doing in home decoration?","options":["Choosing a colour because it is fashionable","Painting the interior of their cupboards","Doing the painting job all by themselves","Designing all window frames the same way"],"answer":0},{"id":"passage-008-21","category":"Passage","title":"Passage 008","number":21,"prompt":"What can one do to make a room look bigger?","options":["Fit most of the cupboards into walls","Hang landscape paintings all around","Match the room’s ceiling with all the furniture in colour","Paint the wooden frameworks and walls the same colour"],"answer":3},{"id":"passage-009-22","category":"Passage","title":"Passage 009","number":22,"prompt":"What does the passage say parents increasingly understand?","options":["Children must read at least 3 times a week","Reading is a habit every child can develop","Reading to their children is important","Children should start reading at age"],"answer":2},{"id":"passage-009-23","category":"Passage","title":"Passage 009","number":23,"prompt":"What can predict children's reading skills according to recent research?","options":["The number of books they have read by age four","The speed of their brain development in infancy","The number and quality of books parents read to them in infancy","The quality and quantity of time parents spend playing with them"],"answer":2},{"id":"passage-009-24","category":"Passage","title":"Passage 009","number":24,"prompt":"What kind of books are said to help babies learn more?","options":["Books with specifically labeled images","Books with pictures of dolls and toys","Books describing the lives of animals","Books telling very interesting stories"],"answer":0},{"id":"passage-009-25","category":"Passage","title":"Passage 009","number":25,"prompt":"What are parents advised to do at the end of the passage?","options":["Read as many books as possible to their children","Choose carefully what to read to their children","Share experience with other parents","Create picture books for their children"],"answer":1},{"id":"passage-010-16","category":"Passage","title":"Passage 010","number":16,"prompt":"What did the researchers of the new study try to determine?","options":["Whether women’s rights are more often overlooked in less-developed countries","Whether a country’s protection of women’s rights is related to its public health","Whether women’s rights are making good progress around the world","Whether a country’s educational level is linked to women’s rights"],"answer":1},{"id":"passage-010-17","category":"Passage","title":"Passage 010","number":17,"prompt":"What does the passage say about countries lacking in medical resources?","options":["They need to invest more in hospital staff and facilities","Their people tend to attach importance to women’s rights","They must make efforts to increase women’s access to health care","Their people still have better health if women’s rights are respected"],"answer":3},{"id":"passage-010-18","category":"Passage","title":"Passage 010","number":18,"prompt":"What has often been questioned regarding women's rights?","options":["Their positive effect on economic development","Their value to a country’s international image","Their potential impact on social progress","Their link with a country’s public health"],"answer":0},{"id":"passage-011-19","category":"Passage","title":"Passage 011","number":19,"prompt":"What does the passage say about hot sunshine?","options":["It may result in a crowded beach","It turns parks into picnic sites","It may cause strange physical reactions","It creates a wonderful setting for dating"],"answer":2},{"id":"passage-011-20","category":"Passage","title":"Passage 011","number":20,"prompt":"What does the passage say is a negative side effect of water loss?","options":["Bad breath","Excessive sweating","Breathing difficulty","High blood pressure"],"answer":0},{"id":"passage-011-21","category":"Passage","title":"Passage 011","number":21,"prompt":"What is said to be a positive effect of sunshine?","options":["It protects people against bacteria","It provides people with extra energy","It accelerates people’s blood circulation","It enables people to build up endurance"],"answer":1},{"id":"passage-012-22","category":"Passage","title":"Passage 012","number":22,"prompt":"What does the passage say about left-handed people?","options":["They have a higher chance of joining sports teams","They are in the minority among the population","They have more disadvantages in getting ahead","They are more likely to win in combat sports"],"answer":3},{"id":"passage-012-23","category":"Passage","title":"Passage 012","number":23,"prompt":"What is said to be special about left-handed people?","options":["Their brain is more powerful than that of right-handed people","The left side of their brain is more powerful than its right side","Their brain has a stronger connection between its two sides","They tend to be a lot more aggressive than right-handed people"],"answer":2},{"id":"passage-012-24","category":"Passage","title":"Passage 012","number":24,"prompt":"Why are left-handed people better at solving more difficult problems?","options":["It is related to their genes","It still remains unknown","They have a larger brain","They are better at reasoning"],"answer":1},{"id":"passage-012-25","category":"Passage","title":"Passage 012","number":25,"prompt":"What should parents do about a left-handed child?","options":["Encourage them to play fast-paced interactive sports","Help them fully develop their mathematical abilities","Teach them how to perform tasks with their right hand","Advise them to choose jobs that require quick reactions"],"answer":0},{"id":"passage-013-9","category":"Passage","title":"Passage 013","number":9,"prompt":"（题干在录音中）","options":["They bring more benefits to young people","They require less supervision and training","They are more suitable to young people","They have fewer rules and pressures"],"answer":3},{"id":"passage-013-10","category":"Passage","title":"Passage 013","number":10,"prompt":"（题干在录音中）","options":["They prevent kids from enjoying adventure sports","They help kids guard against any possible injuries","They rob kids of the chance to cultivate their courage","They deprive kids of the opportunity to develop team spirit"],"answer":2},{"id":"passage-013-11","category":"Passage","title":"Passage 013","number":11,"prompt":"（题干在录音中）","options":["Help them take up these sports when they are more mature","Let them participate in some less risky outdoor activities","Ask them to try some forms of indoor sports","Introduce them to these sports step by step"],"answer":1},{"id":"passage-014-12","category":"Passage","title":"Passage 014","number":12,"prompt":"（题干在录音中）","options":["Consumers often have a craving for the latest model","Such products tend to comprise parts that are irreplaceable","Tech firms intentionally design products to have short lifespans","Manufacturers use effective strategies to promote fancier products"],"answer":2},{"id":"passage-014-13","category":"Passage","title":"Passage 014","number":13,"prompt":"（题干在录音中）","options":["Indicate the competitiveness of their products","List a repairability score of their products","Specify the major parts of their products","Detail the life cycle of their products"],"answer":1},{"id":"passage-014-14","category":"Passage","title":"Passage 014","number":14,"prompt":"（题干在录音中）","options":["Take the initiative to reduce electronic waste","Take due caution in upgrading their products","Invest in constructing more recycling facilities","Substitute all toxic substances with non-toxic ones"],"answer":0},{"id":"passage-014-15","category":"Passage","title":"Passage 014","number":15,"prompt":"（题干在录音中）","options":["It can be solved","It is certain to worsen","It will be fixed by tech companies","It is unavoidable in the long run"],"answer":0},{"id":"passage-015-9","category":"Passage","title":"Passage 015","number":9,"prompt":"（题干在录音中）","options":["It is quite common","It is rarely noticed","It seldom annoys people","It occurs when one is alone"],"answer":0},{"id":"passage-015-10","category":"Passage","title":"Passage 015","number":10,"prompt":"（题干在录音中）","options":["Seeing things in black and white","Engaging in regular contemplation","Having a special understanding of creativity","Knowing how to make their mental batteries work"],"answer":1},{"id":"passage-015-11","category":"Passage","title":"Passage 015","number":11,"prompt":"（题干在录音中）","options":["Engaging in intense activity","Fantasizing in one’s down time","Working on a particular project","Reflecting during one’s relaxation"],"answer":3},{"id":"passage-016-12","category":"Passage","title":"Passage 016","number":12,"prompt":"（题干在录音中）","options":["Farmers helped Native Americans grow crops","There were expansive university campuses","There existed post offices","Migrants found gold there"],"answer":2},{"id":"passage-016-13","category":"Passage","title":"Passage 016","number":13,"prompt":"（题干在录音中）","options":["It helped to boost the economy in the American West","It provided job opportunities for many gold seekers","It extended the influence of the federal government","It kept people in the deserts and plains connected"],"answer":3},{"id":"passage-016-14","category":"Passage","title":"Passage 016","number":14,"prompt":"（题干在录音中）","options":["It employed Native Americans to work as postmen","It commissioned private wagons to carry the mail","It subsidized the locals who acted as postmasters","It centralized postal services in its remote areas"],"answer":1},{"id":"passage-016-15","category":"Passage","title":"Passage 016","number":15,"prompt":"（题干在录音中）","options":["He analyzed interactive maps of mail routes","He read a large collection of books on the topic","He examined its historical trends with data science","He collected data about its impact on local business"],"answer":2},{"id":"passage-017-9","category":"Passage","title":"Passage 017","number":9,"prompt":"What does research suggest about a higher level of education?","options":["It can have an impact on our moods and emotions","It can enable us to live a healthier and longer life","It can improve our financial status significantly","It can help us achieve better work performance"],"answer":1},{"id":"passage-017-10","category":"Passage","title":"Passage 017","number":10,"prompt":"What do we learn from the finding of the new research？","options":["One's health tends to differ before and after marriage","One's health status is related to one's social background","The wealthier one's spouse is, the healthier one becomes","The spouse's level of education can impact one's health"],"answer":3},{"id":"passage-017-11","category":"Passage","title":"Passage 017","number":11,"prompt":"What does the passage say about the men in the sample of the new research?","options":["They benefited a lot from their career achievements","They showed interest in their spouse's occupations","They had much in common with their spouses","They had more education than their spouses"],"answer":3},{"id":"passage-018-12","category":"Passage","title":"Passage 018","number":12,"prompt":"What is said to be a key challenge for cities prone to floods?","options":["Eliminating their root cause","Forecasting flood risks accurately","Identifying the cities' geological features","Finding out the changing climate patterns"],"answer":1},{"id":"passage-018-13","category":"Passage","title":"Passage 018","number":13,"prompt":"For what purpose does Derek Loftis collect the data of ordinary citizens during high tides?","options":["To validate his hypothesis about the gravity of floods","To determine the frequency of high tides causing floods","To improve his mathematical flooding model","To see the feasibility of his project on flooding"],"answer":2},{"id":"passage-018-14","category":"Passage","title":"Passage 018","number":14,"prompt":"What does the passage say is Derek Loftis’ mission？","options":["To study the consequences of high tides on flooded areas","To teach local citizens how to collect data of incoming floods","To forecast rapid floods in real time","To classify the flooding data processed"],"answer":2},{"id":"passage-018-15","category":"Passage","title":"Passage 018","number":15,"prompt":"What did Loftis and his colleagues do to obtain data about water height and movement?","options":["They set up Internet-connected water-level sensors","They tracked the rising tides with video-cameras","They used newly-developed supercomputing facilities","They observed the direction of water flow on the spot"],"answer":0},{"id":"passage-019-16","category":"Passage","title":"Passage 019","number":16,"prompt":"（题干在录音中）","options":["They tended to be easily anticipated by those belonging to their own race","They tended to be arbitrarily judged by individuals of opposing groups","They were readily shared among members of the same social or racial group","They were influenced by the presence of someone from an outsider group"],"answer":3},{"id":"passage-019-17","category":"Passage","title":"Passage 019","number":17,"prompt":"（题干在录音中）","options":["When they tried to make a positive impression on the researchers","When an unknown student from another university was present","When an experimenter from the research team took notice","When they were offered both candy and fruit as a snack"],"answer":1},{"id":"passage-019-18","category":"Passage","title":"Passage 019","number":18,"prompt":"（题干在录音中）","options":["By advertising its social benefits","By teaching consumers diet strategies","By supporting struggling consumers","By maintaining its positive image"],"answer":0},{"id":"passage-020-19","category":"Passage","title":"Passage 020","number":19,"prompt":"（题干在录音中）","options":["The academic and learning issues struggling students encounter","The risk students face due to a history of mental health problems","The effect of interacting with therapy dogs on students under pressure","The work universities are doing to help students succeed academically"],"answer":2},{"id":"passage-020-20","category":"Passage","title":"Passage 020","number":20,"prompt":"（题干在录音中）","options":["Their communicative skills","Their executive functioning","Their academic networking","Their leadership capacities"],"answer":1},{"id":"passage-020-21","category":"Passage","title":"Passage 020","number":21,"prompt":"（题干在录音中）","options":["Rid students of their anxiety","Add to some students'stress","Contribute little to typical students'success","Help students with mental issues pull through"],"answer":1},{"id":"passage-021-22","category":"Passage","title":"Passage 021","number":22,"prompt":"（题干在录音中）","options":["Work hard and plan carefully","Attempt to succeed at any cost","Aim high and expect great results","Remain optimistic even in difficulty"],"answer":0},{"id":"passage-021-23","category":"Passage","title":"Passage 021","number":23,"prompt":"（题干在录音中）","options":["Regarding failure as something inevitable","Trying out innovative marketing strategies","Venturing into sectors never explored before","Being willing to experiment with novel ideas"],"answer":3},{"id":"passage-021-24","category":"Passage","title":"Passage 021","number":24,"prompt":"（题干在录音中）","options":["Expect future success so as to move forward","Learn from our failure and forge ahead","Distinguish between good and bad risks","Examine our strategies and find out weaknesses"],"answer":1},{"id":"passage-021-25","category":"Passage","title":"Passage 021","number":25,"prompt":"（题干在录音中）","options":["Fresher offers","Safer operation","More challenges","Less competition"],"answer":3},{"id":"passage-022-9","category":"Passage","title":"Passage 022","number":9,"prompt":"（题干在录音中）","options":["When she started teaching at Edinburgh University in Scotland","While she was doing her doctoral studies on American Literature","After publishing her first novel Behind the Scenes at the Museum","After winning the 1986 Woman's Own Short Story Competition"],"answer":3},{"id":"passage-022-10","category":"Passage","title":"Passage 022","number":10,"prompt":"（题干在录音中）","options":["The themes of love and loss","The code of human behaviour","The sins and flaws of eccentrics","The manners of fashionable circles"],"answer":0},{"id":"passage-022-11","category":"Passage","title":"Passage 022","number":11,"prompt":"（题干在录音中）","options":["They are usually ignorant of complex human relations","They successfully imitate the manners of celebrities","They often get rewarded instead of being punished","They are generally looked down upon in society"],"answer":2},{"id":"passage-023-12","category":"Passage","title":"Passage 023","number":12,"prompt":"（题干在录音中）","options":["It is what members use to alleviate tension in a team","It is what employers are increasing seeking after","It is conducive to getting over a recession","It is necessary for learning a new task"],"answer":1},{"id":"passage-023-13","category":"Passage","title":"Passage 023","number":13,"prompt":"（题干在录音中）","options":["Make better choices","Follow innovative ideas","Achieve recognition duly","Accumulate work experience"],"answer":0},{"id":"passage-023-14","category":"Passage","title":"Passage 023","number":14,"prompt":"（题干在录音中）","options":["Workers show more emotional intelligence","Workers use brains more than muscles","People usually work flexible hours","People often work in teams"],"answer":3},{"id":"passage-023-15","category":"Passage","title":"Passage 023","number":15,"prompt":"（题干在录音中）","options":["Leave the group as soon as possible","Anticipate setbacks well in advance","Decide on new priorities speedily","Stick to original goals confidently"],"answer":2},{"id":"passage-024-16","category":"Passage","title":"Passage 024","number":16,"prompt":"What does the passage say about artificial intelligence agents?","options":["They are more intelligent than many ofus","They have already become our new friends","They have begun to affect our social behavior","They play increasingly more important roles"],"answer":3},{"id":"passage-024-17","category":"Passage","title":"Passage 024","number":17,"prompt":"What does the new study want to find out about using an artificial intelligence agent?","options":["Whether it might have any effect on the way we negotiate","Whether it might actually outperform human negotiators","Whether it can facilitate business transactions","Whether it can speed up legal procedures"],"answer":0},{"id":"passage-024-18","category":"Passage","title":"Passage 024","number":18,"prompt":"What did participants tend to do when assigned an AI agent to negotiate on their behalf?","options":["Choose to be tough","Sympathize with their opponent","Use deceptive strategies","Appear to be pleasant"],"answer":2},{"id":"passage-025-19","category":"Passage","title":"Passage 025","number":19,"prompt":"What do we learn about the benefits the participants gained from the healthy cooking course?","options":["They were perceived differently by some academics","They still existed six months after the course ended","They varied greatly among the course participants","They were only measurable within seven weeks"],"answer":1},{"id":"passage-025-20","category":"Passage","title":"Passage 025","number":20,"prompt":"What do the new research findings suggest about mental health benefits?","options":["They can be easily seen among participants in a healthy weight range","They should be attributed to participants' change in diet behaviors","They are linked to cooking confidence and cooking satisfaction","They actually result from eating more fruits and vegetables"],"answer":2},{"id":"passage-025-21","category":"Passage","title":"Passage 025","number":21,"prompt":"What plays a role in determining who benefits most from learning to cook?","options":["Gender","Confidence","Health","Practice"],"answer":0},{"id":"passage-026-22","category":"Passage","title":"Passage 026","number":22,"prompt":"What does research show about our personal space?","options":["It keeps others away","It causes discomfort","It remains visible","It varies in size"],"answer":3},{"id":"passage-026-23","category":"Passage","title":"Passage 026","number":23,"prompt":"What happens if a mere acquaintance enters our intimate space?","options":["It makes us feel uncomfortable","It renders the acquaintance a stranger","It brings the acquaintance closer to us","It causes the bubble around us to vanish"],"answer":0},{"id":"passage-026-24","category":"Passage","title":"Passage 026","number":24,"prompt":"Where do people feel comfortable interacting with new acquaintances or strangers?","options":["In personal space","In social space","Within a distance of 18 inches","Over 2 feet away from one another"],"answer":1},{"id":"passage-026-25","category":"Passage","title":"Passage 026","number":25,"prompt":"When are the sizes of our bubbles fixed?","options":["When we begin to feel fear","When we develop a sense of space","When we are 3 or 4 years old","When we enter our teens"],"answer":3},{"id":"passage-027-9","category":"Passage","title":"Passage 027","number":9,"prompt":"（题干在录音中）","options":["It is vital to one's mental health","It leads to reconciliation and peace","It promotes interpersonal relationship","It keeps one from traumatic experience"],"answer":0},{"id":"passage-027-10","category":"Passage","title":"Passage 027","number":10,"prompt":"（题干在录音中）","options":["When the offender has power over the victim","When the offender is not willing to apologize","When the offender is not duly penalized","When the offender adds insult to injury"],"answer":1},{"id":"passage-027-11","category":"Passage","title":"Passage 027","number":11,"prompt":"（题干在录音中）","options":["Talk with the offender calmly","Accept the offender's apology","Find out why he committed the offense","Determine how serious the offense was"],"answer":2},{"id":"passage-028-12","category":"Passage","title":"Passage 028","number":12,"prompt":"（题干在录音中）","options":["The number of passengers dropped sharply","It served more and more commuters","The number of stations increased to","It became the longest in the United Kingdom"],"answer":0},{"id":"passage-028-13","category":"Passage","title":"Passage 028","number":13,"prompt":"（题干在录音中）","options":["To increase capacity to meet growing needs","To make way for other means of transport","To have its systems modernised","To avoid further financial losses"],"answer":2},{"id":"passage-028-14","category":"Passage","title":"Passage 028","number":14,"prompt":"（题干在录音中）","options":["It is generally recognised as a world heritage site","It is the fastest way to reach the city's south side","It constitutes a source of revenue for the city","It helps reduce traffic jams in the city centre"],"answer":3},{"id":"passage-028-15","category":"Passage","title":"Passage 028","number":15,"prompt":"（题干在录音中）","options":["They are usually crowded","They use high-tech systems","They accept smartcards only","They are colourfully decorated"],"answer":1},{"id":"passage-029-9","category":"Passage","title":"Passage 029","number":9,"prompt":"（题干在录音中）","options":["The rate of their growth increased dramatically","The growth of their new brain cells doubled","They began to show signs of depression","They began to get irritated and restless"],"answer":1},{"id":"passage-029-10","category":"Passage","title":"Passage 029","number":10,"prompt":"（题干在录音中）","options":["To avoid them in the future","To warn others against them","To make good sense of them","To reflect on their causes"],"answer":0},{"id":"passage-029-11","category":"Passage","title":"Passage 029","number":11,"prompt":"（题干在录音中）","options":["Produce a surprising healing effect","Weaken one's immunity in the long run","Make people more susceptible to illness","Provide protection against mental illnesses"],"answer":2},{"id":"passage-030-12","category":"Passage","title":"Passage 030","number":12,"prompt":"（题干在录音中）","options":["Placing their own interests over their staff's","Being overwhelmed by their daily routines","Lacking the ability to relate to their staff","Spending too much time handling email"],"answer":3},{"id":"passage-030-13","category":"Passage","title":"Passage 030","number":13,"prompt":"（题干在录音中）","options":["Their leadership may be challenged","Their companies may go bankrupt","Unexpected events may occur","Major problems may result"],"answer":3},{"id":"passage-030-14","category":"Passage","title":"Passage 030","number":14,"prompt":"（题干在录音中）","options":["Keep an eye on their employees","Motivate and inspire their team","Sacrifice some of the immediate goals","Have greater ambition in overall planning"],"answer":1},{"id":"passage-030-15","category":"Passage","title":"Passage 030","number":15,"prompt":"（题干在录音中）","options":["Cultivate self-control","Filter their email boxes","Respond only after work","Check only when necessary"],"answer":0}]</script>
+  <script>
+'use strict'
+
+;(function (root) {
+  const letters = 'ABCD'
+  const categories = ['News Report', 'Recording', 'Passage']
+  const retryDelay = 10 * 60 * 1000
+  const followUpDelay = 24 * 60 * 60 * 1000
+
+  function groupQuestions(questions) {
+    const grouped = new Map()
+    for (const question of questions) {
+      if (!grouped.has(question.title)) {
+        grouped.set(question.title, { id: question.title, category: question.category, questions: [] })
+      }
+      grouped.get(question.title).questions.push(question)
+    }
+    return [...grouped.values()]
+  }
+
+  function percent(count, total) {
+    return total ? Math.round(count * 100 / total) : 0
+  }
+
+  function formatDue(timestamp) {
+    const time = new Date(timestamp)
+    const hour = String(time.getHours()).padStart(2, '0')
+    const minute = String(time.getMinutes()).padStart(2, '0')
+    return (time.getMonth() + 1) + '月' + time.getDate() + '日 ' + hour + ':' + minute
+  }
+
+  function choiceText(question, index) {
+    return letters[index] + '. ' + question.options[index]
+  }
+
+  function describeAnswers(group, choices) {
+    return group.questions.map((question, index) => {
+      const graded = choices.length > 0
+      return {
+        official: choiceText(question, question.answer),
+        officialIndex: question.answer,
+        status: graded ? choices[index] === question.answer ? 'correct' : 'wrong' : 'answer',
+        reference: Number.isInteger(question.reference) ? choiceText(question, question.reference) : '',
+        otherPlatform: Number.isInteger(question.otherPlatform) ? letters[question.otherPlatform] : ''
+      }
+    })
+  }
+
+  function createStudy(groups, records) {
+    const shown = new Set()
+    let view = ''
+    let previous = ''
+
+    function queue() {
+      const now = Date.now()
+      return groups.flatMap(group => {
+        const due = records[group.id] && records[group.id].due
+        return due ? [{ group, due, ready: due <= now }] : []
+      }).sort((first, second) => first.due - second.due)
+    }
+
+    function draw(mode, category) {
+      const nextView = mode + ':' + category
+      if (view !== nextView) {
+        shown.clear()
+        previous = ''
+        view = nextView
+      }
+      const inCategory = group => category === 'all' || group.category === category
+      if (mode === 'review') {
+        const match = queue().find(entry => entry.ready && inCategory(entry.group))
+        return match ? match.group : null
+      }
+      const available = groups.filter(group => inCategory(group) &&
+        (mode === 'memory' || !records[group.id] || !records[group.id].due))
+      let candidates = available.filter(group => !shown.has(group.id))
+      if (!candidates.length) {
+        shown.clear()
+        candidates = available.filter(group => group.id !== previous)
+        if (!candidates.length) candidates = available
+      }
+      if (mode === 'practice') {
+        const unseen = candidates.filter(group => !records[group.id] || !records[group.id].completed)
+        if (unseen.length) candidates = unseen
+      }
+      const group = candidates[Math.floor(Math.random() * candidates.length)] || null
+      if (group) {
+        shown.add(group.id)
+        previous = group.id
+      }
+      return group
+    }
+
+    function grade(group, mode, choices, remembered) {
+      const now = Date.now()
+      const total = group.questions.length
+      const correct = group.questions.filter((question, index) => question.answer === choices[index]).length
+      const success = mode === 'memory' ? remembered : correct === total
+      const next = Object.assign({ attempts: 0, correct: 0, due: 0, stage: 0 }, records[group.id])
+      next.completed = true
+      if (mode !== 'memory') {
+        next.attempts += total
+        next.correct += correct
+      }
+      let notice = ''
+      if (!success) {
+        next.due = now + retryDelay
+        next.stage = 0
+        notice = '本篇 10 分钟后回顾'
+      } else if (mode === 'review' && next.due && next.due <= now) {
+        if (next.stage === 0) {
+          next.due = now + followUpDelay
+          next.stage = 1
+          notice = '本篇 1 天后再回顾一次'
+        } else {
+          next.due = 0
+          next.stage = 0
+          notice = '本篇已完成回顾'
+        }
+      }
+      records[group.id] = next
+      return {
+        record: next, notice, success,
+        headline: mode === 'memory' ? remembered ? '已记住本篇' : '本篇已加入回顾' : '本篇答对 ' + correct + ' / ' + total + ' 题',
+        answers: describeAnswers(group, choices)
+      }
+    }
+
+    function progress() {
+      let attempts = 0
+      let correct = 0
+      let answered = 0
+      const categoryProgress = categories.map(name => ({ name, count: 0, total: 0 }))
+      const byCategory = Object.fromEntries(categoryProgress.map(item => [item.name, item]))
+      for (const group of groups) {
+        const entry = byCategory[group.category]
+        entry.total++
+        const record = records[group.id]
+        if (!record) continue
+        attempts += record.attempts
+        correct += record.correct
+        if (record.completed) {
+          answered++
+          entry.count++
+        }
+      }
+      for (const entry of categoryProgress) entry.percent = percent(entry.count, entry.total)
+      const scheduled = queue()
+      const dueCount = scheduled.filter(entry => entry.ready).length
+      const next = scheduled.find(entry => !entry.ready)
+      return {
+        answered, dueCount, categoryProgress,
+        completion: answered * 100 / groups.length,
+        accuracy: attempts ? percent(correct, attempts) + '%' : '—',
+        pending: scheduled.length,
+        nextDue: next ? next.due : 0,
+        reviewText: dueCount ? '到期篇目可整篇重做。' :
+          next ? '下次回顾 ' + formatDue(next.due) : '一篇里答错任一题，10 分钟后回顾整篇。'
+      }
+    }
+
+    function empty(mode, category) {
+      if (mode !== 'review') {
+        return {
+          title: '本分类的篇目都在等待回顾',
+          message: '到期后可以整篇重做。',
+          nextMode: 'review',
+          action: '查看错题回顾'
+        }
+      }
+      const scheduled = queue()
+      const elsewhere = scheduled.some(entry => entry.ready)
+      const next = scheduled.find(entry => !entry.ready &&
+        (category === 'all' || category === entry.group.category))
+      return {
+        title: category === 'all' ? '暂无到期篇目' : '本分类暂无到期篇目',
+        message: next ? '下次回顾 ' + formatDue(next.due) : '一篇里答错任一题，10 分钟后回顾整篇。',
+        nextMode: elsewhere ? 'review' : 'practice',
+        action: elsewhere ? '查看全部到期篇目' : '继续随机刷题'
+      }
+    }
+
+    return { draw, grade, progress, empty }
+  }
+
+  const api = { letters, categories, groupQuestions, describeAnswers, createStudy }
+  if (typeof module === 'object' && module.exports) module.exports = api
+  else root.EnglishStudy = api
+})(typeof globalThis === 'object' ? globalThis : this)
+  </script>
+  <script>
+'use strict'
+
+const $ = id => document.getElementById(id)
+const { letters, categories, groupQuestions, describeAnswers, createStudy } = window.EnglishStudy
+const groups = groupQuestions(JSON.parse($('question-data').textContent))
+const records = {}
+const storagePrefix = 'english-final-group-v1:'
+const oldPrefix = 'english-final-practice-v1:'
+const study = createStudy(groups, records)
+let mode = 'practice'
+let category = 'all'
+let group = null
+let choices = []
+let cards = []
+let phase = 'question'
+let timer
+
+function migrate(group) {
+  const saved = group.questions.map(question => window.studyStorage.getItem(oldPrefix + question.id))
+    .filter(Boolean).map(item => JSON.parse(item))
+  if (!saved.length) return null
+  const pending = saved.filter(item => item.due > 0)
+  return {
+    completed: saved.length === group.questions.length,
+    attempts: saved.reduce((sum, item) => sum + item.attempts, 0),
+    correct: saved.reduce((sum, item) => sum + item.correct, 0),
+    due: pending.length ? Math.min(...pending.map(item => item.due)) : 0,
+    stage: pending.length && pending.every(item => item.stage === 1) ? 1 : 0
+  }
+}
+
+function storageWarning() {
+  $('storage-note').dataset.error = ''
+  $('storage-note').textContent = '当前浏览器无法持久保存进度，请勿关闭页面。'
+}
+
+function readGroup(item) {
+  try {
+    const saved = window.studyStorage.getItem(storagePrefix + item.id)
+    return saved ? JSON.parse(saved) : migrate(item)
+  } catch {
+    storageWarning()
+    return null
+  }
+}
+
+function changeView(nextMode, nextCategory = category, focus = false) {
+  if (nextMode === mode && nextCategory === category) return
+  mode = nextMode
+  category = nextCategory
+  for (const button of document.querySelectorAll('[data-mode]')) {
+    button.setAttribute('aria-pressed', button.dataset.mode === mode)
+  }
+  for (const button of document.querySelectorAll('[data-category]')) {
+    button.setAttribute('aria-pressed', button.dataset.category === category)
+  }
+  draw(focus)
+}
+
+function draw(focus = false) {
+  group = study.draw(mode, category)
+  choices = group ? group.questions.map(() => -1) : []
+  phase = 'question'
+  $('result').textContent = ''
+  $('question-body').hidden = !group
+  $('group-meta').hidden = !group
+  $('empty').hidden = Boolean(group)
+  if (group) {
+    $('card-title').textContent = group.id
+    $('card-title').lang = 'en'
+    $('group-meta').textContent = '本篇 ' + group.questions.length + ' 小题'
+    cards = group.questions.map((question, index) => questionCard(question, index))
+    $('questions').replaceChildren(...cards.map(card => card.section))
+    renderControls()
+  } else {
+    const empty = study.empty(mode, category)
+    $('card-title').removeAttribute('lang')
+    $('card-title').textContent = empty.title
+    $('empty-message').textContent = empty.message
+    $('empty-action').textContent = empty.action
+    $('empty-action').dataset.modeTarget = empty.nextMode
+  }
+  if (focus) {
+    $('card-title').focus()
+    $('card-title').scrollIntoView({ block: 'start' })
+  }
+}
+
+function questionCard(question, index) {
+  const section = document.createElement('section')
+  section.className = 'question'
+  const label = document.createElement('h3')
+  label.textContent = '原题第 ' + question.number + ' 题'
+  label.id = 'question-' + index
+  const prompt = document.createElement('p')
+  prompt.className = 'question-prompt'
+  prompt.textContent = question.prompt
+  prompt.lang = question.prompt === '（题干在录音中）' ? 'zh-CN' : 'en'
+  const options = document.createElement('div')
+  options.className = 'options'
+  options.setAttribute('role', 'group')
+  options.setAttribute('aria-labelledby', label.id)
+  const buttons = question.options.map((text, choice) => {
+    const option = document.createElement(mode === 'memory' ? 'div' : 'button')
+    option.className = mode === 'memory' ? 'option-static' : 'option'
+    if (mode !== 'memory') {
+      option.type = 'button'
+      option.setAttribute('aria-pressed', 'false')
+      option.addEventListener('click', () => select(index, choice))
+    }
+    const badge = document.createElement('span')
+    badge.className = 'letter'
+    badge.textContent = letters[choice]
+    const value = document.createElement('span')
+    value.lang = 'en'
+    value.textContent = text
+    option.append(badge, value)
+    return option
+  })
+  options.append(...buttons)
+  const feedback = document.createElement('div')
+  feedback.className = 'feedback'
+  section.append(label, prompt, options, feedback)
+  return { section, buttons, feedback }
+}
+
+function select(index, choice) {
+  if (phase !== 'question' || mode === 'memory') return
+  choices[index] = choice
+  cards[index].buttons.forEach((button, option) => {
+    button.setAttribute('aria-pressed', option === choice)
+  })
+  renderControls()
+}
+
+function renderControls() {
+  const primary = $('primary')
+  const secondary = $('secondary')
+  primary.disabled = phase === 'question' && mode !== 'memory' && choices.some(choice => choice < 0)
+  secondary.hidden = phase === 'graded' || (mode === 'review' && phase === 'question')
+  if (phase === 'graded') primary.textContent = '下一篇'
+  else if (phase === 'revealed') primary.textContent = '整篇记住了'
+  else primary.textContent = mode === 'memory' ? '显示本篇答案' : '提交本篇'
+  secondary.textContent = phase === 'revealed' ? '还没记牢' : '跳过本篇'
+}
+
+function answerBox(className, title, text) {
+  const box = document.createElement('div')
+  box.className = className
+  const heading = document.createElement('strong')
+  heading.textContent = title
+  const value = document.createElement('div')
+  value.lang = 'en'
+  value.textContent = text
+  box.append(heading, value)
+  return box
+}
+
+function renderAnswers(answers) {
+  answers.forEach((answer, index) => {
+    const { buttons, feedback } = cards[index]
+    buttons.forEach((button, option) => {
+      button.classList.toggle('is-correct', option === answer.officialIndex)
+      button.classList.toggle('is-wrong', option === choices[index] && answer.status === 'wrong')
+      if (mode !== 'memory') button.disabled = true
+    })
+    const heading = answer.status === 'correct' ? '✓ 正确 · 平台答案' :
+      answer.status === 'wrong' ? '× 错误 · 平台答案' : '平台答案'
+    const official = answerBox('platform-answer', heading, answer.official)
+    official.dataset.tone = answer.status === 'correct' ? 'good' : answer.status === 'wrong' ? 'bad' : 'answer'
+    feedback.replaceChildren(official)
+    if (answer.reference) {
+      const reference = answerBox('reference-answer', '真题校对 · 仅供参考', answer.reference)
+      if (answer.otherPlatform) {
+        const other = document.createElement('small')
+        other.textContent = '平台另一条记录也选 ' + answer.otherPlatform
+        reference.append(other)
+      }
+      feedback.append(reference)
+    }
+  })
+}
+
+function grade(remembered) {
+  const recent = readGroup(group)
+  if (recent) records[group.id] = recent
+  const result = study.grade(group, mode, mode === 'memory' ? [] : choices, remembered)
+  try {
+    window.studyStorage.setItem(storagePrefix + group.id, JSON.stringify(result.record))
+  } catch {
+    storageWarning()
+  }
+  phase = 'graded'
+  renderAnswers(result.answers)
+  $('result').textContent = [result.headline, result.notice].filter(Boolean).join('。')
+  renderControls()
+  refreshProgress()
+  $('primary').focus()
+}
+
+function refreshProgress() {
+  const progress = study.progress()
+  $('answered').textContent = progress.answered
+  $('overall').value = progress.answered
+  $('accuracy').textContent = progress.accuracy
+  $('pending').textContent = progress.pending
+  $('due-count').textContent = progress.dueCount + ' 篇到期'
+  $('tab-count').textContent = progress.dueCount
+  $('tab-count').hidden = !progress.dueCount
+  $('open-review').hidden = !progress.dueCount
+  $('review-summary').textContent = progress.reviewText
+  progress.categoryProgress.forEach(({ count, total }, index) => {
+    const row = $('category-progress').children[index]
+    row.querySelector('.category-count').textContent = count + ' / ' + total
+    row.querySelector('progress').value = count
+  })
+  clearTimeout(timer)
+  if (progress.nextDue) timer = setTimeout(refreshDue, Math.max(1, progress.nextDue - Date.now()))
+}
+
+function refreshDue() {
+  refreshProgress()
+  if (mode === 'review' && !group) draw()
+}
+
+for (const item of groups) {
+  const saved = readGroup(item)
+  if (saved) records[item.id] = saved
+}
+for (const name of categories) {
+  const row = document.createElement('li')
+  const header = document.createElement('div')
+  const title = document.createElement('span')
+  title.textContent = name
+  const count = document.createElement('span')
+  count.className = 'category-count'
+  header.append(title, count)
+  const meter = document.createElement('progress')
+  meter.max = groups.filter(item => item.category === name).length
+  meter.setAttribute('aria-label', name + ' 已练篇数')
+  row.append(header, meter)
+  $('category-progress').append(row)
+}
+for (const button of document.querySelectorAll('[data-mode]')) {
+  button.addEventListener('click', () => changeView(button.dataset.mode))
+}
+for (const button of document.querySelectorAll('[data-category]')) {
+  button.addEventListener('click', () => changeView(mode, button.dataset.category))
+}
+$('open-review').addEventListener('click', () => {
+  if (mode === 'review' && category === 'all') $('card-title').focus()
+  else changeView('review', 'all', true)
+})
+$('empty-action').addEventListener('click', () => changeView($('empty-action').dataset.modeTarget, 'all', true))
+$('primary').addEventListener('click', () => {
+  if (!group) return
+  if (phase === 'graded') draw(true)
+  else if (phase === 'revealed') grade(true)
+  else if (mode === 'memory') {
+    phase = 'revealed'
+    renderAnswers(describeAnswers(group, []))
+    renderControls()
+  } else if (choices.every(choice => choice >= 0)) grade()
+})
+$('secondary').addEventListener('click', () => {
+  if (phase === 'revealed') grade(false)
+  else draw(true)
+})
+window.addEventListener('focus', refreshDue)
+window.addEventListener('storage', event => {
+  const known = groups.find(item => storagePrefix + item.id === event.key)
+  if (event.key !== null && !known) return
+  for (const item of known ? [known] : groups) {
+    const saved = readGroup(item)
+    if (saved) records[item.id] = saved
+    else delete records[item.id]
+  }
+  if (mode === 'review' && group && phase === 'question' && !records[group.id]?.due) draw()
+  refreshDue()
+})
+draw()
+refreshProgress()
+  </script>
+</body>
+</html>
